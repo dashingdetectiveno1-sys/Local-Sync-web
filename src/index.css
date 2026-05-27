@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   GLOBAL BUTTERY-SMOOTH SCROLLING CONFIGURATION
+   ---------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth !important;
+  scroll-padding-top: 5.5rem; /* Offsets scroll landings nicely beneath sticky navbar */
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth !important;
+  -webkit-overflow-scrolling: touch !important; /* Fast kinetic scrolling on iOS/Safari */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Optimize nested scrolls so cursor hover doesn't lock parent page momentum */
+.overflow-y-auto, [class*='max-h-'] {
+  scroll-behavior: smooth !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain; /* Prevents scroll chaining brake-locking */
+}
+
+/* Enable hardware GPU rasterization for complex transforms / backdrop blurs during scroll */
+.glass-card, 
+.dark-glass-card, 
+button, 
+a, 
+.smooth-shadow {
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity; /* Safe GPU hints for active elements */
+}
+
+/* Organic Custom Shapes to break the rectangular stiffness */
+.organic-blob-1 {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+.organic-blob-2 {
+  border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%;
+}
+
+.organic-blob-3 {
+  border-radius: 40% 60% 70% 30% / 40% 50% 50% 60%;
+}
+
+/* Premium smooth glass effects using webkit and tailwind values */
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.dark-glass-card {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Super smooth modern custom shadows */
+.smooth-shadow {
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 
+              0 1px 3px -1px rgba(15, 23, 42, 0.03);
+}
+
+.smooth-shadow-lg {
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12), 
+              0 1px 10px -5px rgba(15, 23, 42, 0.05);
+}
+
+/* Shimmer animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1) translate(0px, 0px);
+    opacity: 0.4;
+  }
+  33% {
+    transform: scale(1.1) translate(30px, -50px);
+    opacity: 0.6;
+  }
+  66% {
+    transform: scale(0.95) translate(-20px, 20px);
+    opacity: 0.5;
+  }
+}
+
+.floating-background-glow-1 {
+  animation: pulseGlow 18s ease-in-out infinite;
+}
+
+.floating-background-glow-2 {
+  animation: pulseGlow 24s ease-in-out infinite-reverse;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.15);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.3);
+}

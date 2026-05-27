@@ -1,0 +1,6 @@
+{
+  "name": "LocalSync",
+  "description": "A neighborhood-scale fintech & retail-tech ecosystem with voice-powered inventory management, family credit (Khata), real-time local marketplace, and instant UPI-compliant digital payment settlements.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
